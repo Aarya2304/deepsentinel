@@ -3,46 +3,73 @@ data:
   processed_dir: data/processed
   splits_dir: data/splits
   image_size: 224
-  batch_size: 32
-  num_workers: 4
+  batch_size: 64          # increased from 32 — larger batches = better gradient estimates, fewer steps per epoch
+  num_workers: 6          # increased from 4 — saturates data pipeline on most machines
+  cache_in_ram: true      # NEW — cache preprocessed tensors in RAM after first epoch, eliminates disk I/O bottleneck
+
 model:
   backbone: efficientnet_b4
   pretrained: true
   num_classes: 2
   multi_task: true
+  compile: true           # NEW — torch.compile(model, mode='reduce-overhead') gives 15-30% speedup on PyTorch 2.x
+  channels_last: true     # NEW — model.to(memory_format=torch.channels_last) — faster conv ops on modern GPUs
+
 training:
-  epochs: 50
-  lr: 0.0001
-  weight_decay: 1e-5
-  scheduler: cosine_annealing
-  warmup_epochs: 5
-  mixup_alpha: 0.4
-  label_smoothing: 0.1
-  patience: 10
+  epochs: 25              # reduced from 50 — OneCycleLR + large LR finds optimum in half the epochs
+  lr: 0.001               # increased 10x from 0.0001 — OneCycleLR needs a higher max_lr to work correctly; it auto-scales down
+  weight_decay: 1e-4      # increased from 1e-5 — stronger regularization at higher LR prevents overfitting
+  scheduler: one_cycle    # changed from cosine_annealing — converges faster, built for fewer epochs, no warmup needed
+  warmup_epochs: 0        # removed — OneCycleLR handles its own warmup internally via pct_start
+  mixup_alpha: 0.2        # reduced from 0.4 — aggressive mixup at 0.4 slows early convergence; 0.2 is the sweet spot
+  label_smoothing: 0.05   # reduced from 0.1 — heavy smoothing hurts when you want 99%+ accuracy; 0.05 keeps calibration
+  patience: 7             # reduced from 10 — with faster convergence, 7 epochs of no improvement means it's genuinely stuck
+  mixed_precision: true   # NEW — torch.cuda.amp autocast + GradScaler, ~2x speedup on T4/A100/3090
+  gradient_accumulation_steps: 1  # keep at 1 since batch_size is now 64; increase to 2 only if you get OOM
+  gradient_clip: 1.0      # NEW — clips grad norm to 1.0, stabilizes training at the higher LR
+  ema: true               # NEW — Exponential Moving Average of weights (decay=0.9999); EMA model is what you evaluate/save
+  ema_decay: 0.9999       # EMA at this decay gives the equivalent of averaging ~10000 recent checkpoints — big accuracy boost
+
 loss:
   type: focal_loss
-  gamma: 2.0
+  gamma: 1.5              # reduced from 2.0 — gamma=2 is very aggressive on hard examples; 1.5 balances better on clean datasets
   alpha: 0.25
+  auxiliary_loss: true    # NEW — adds a second classification loss at an intermediate layer (like Inception's aux classifiers)
+  auxiliary_weight: 0.4   # weight of auxiliary loss in total: total = main_loss + 0.4 * aux_loss
+
 augmentation:
   horizontal_flip: true
   vertical_flip: false
-  rotation_limit: 15
-  brightness_limit: 0.2
-  contrast_limit: 0.2
-  saturation_limit: 0.2
-  hue_shift_limit: 0.1
-  gaussian_noise_var_limit: 10.0
-  jpeg_quality_min: 60
+  rotation_limit: 10      # reduced from 15 — heavy rotation on face/AI images destroys forensic frequency artifacts you want to detect
+  brightness_limit: 0.15  # slightly reduced — stays realistic
+  contrast_limit: 0.15
+  saturation_limit: 0.15
+  hue_shift_limit: 0.05   # reduced from 0.1 — large hue shifts destroy color forensics signal
+  gaussian_noise_var_limit: 8.0   # slightly reduced — less noise = model learns cleaner features faster
+  jpeg_quality_min: 70    # increased from 60 — very heavy JPEG compression (60) destroys ELA signal; 70 is more realistic
   jpeg_quality_max: 95
   random_crop_size: 224
+  cutmix_alpha: 1.0       # NEW — CutMix augmentation alongside Mixup; alternate between them per batch
+  use_cutmix: true        # NEW — CutMix is especially powerful for detection tasks (forces local feature learning)
+  randaugment: true       # NEW — RandAugment(n=2, m=7) applied before other transforms; proven to push accuracy higher
+  randaugment_n: 2
+  randaugment_m: 7
+
 frequency_analysis:
   use_dct: true
   use_fft: true
   use_ela: true
+  ela_quality: 92         # NEW — ELA recompression quality; 92 is more sensitive than the default 90 for subtle manipulations
+  dct_log_scale: true     # NEW — apply log1p to DCT magnitudes before feeding to freq branch; compresses dynamic range, trains faster
+  fft_shift: true         # NEW — apply fftshift to center low frequencies; makes features spatially coherent for conv layers
+
 adversarial:
   fgsm_epsilon: 0.03
   pgd_steps: 10
   pgd_epsilon: 0.03
+  adversarial_training: false   # keep OFF during main training — adds ~40% time; run separately via adversarial.py after convergence
+
 wandb:
   project: deepsentinel
   enabled: true
+  log_freq: 25            # NEW — log every 25 batches instead of every batch; reduces W&B overhead slightly
