@@ -1,0 +1,48 @@
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  splits_dir: data/splits
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+model:
+  backbone: efficientnet_b4
+  pretrained: true
+  num_classes: 2
+  multi_task: true
+training:
+  epochs: 50
+  lr: 0.0001
+  weight_decay: 1e-5
+  scheduler: cosine_annealing
+  warmup_epochs: 5
+  mixup_alpha: 0.4
+  label_smoothing: 0.1
+  patience: 10
+loss:
+  type: focal_loss
+  gamma: 2.0
+  alpha: 0.25
+augmentation:
+  horizontal_flip: true
+  vertical_flip: false
+  rotation_limit: 15
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  saturation_limit: 0.2
+  hue_shift_limit: 0.1
+  gaussian_noise_var_limit: 10.0
+  jpeg_quality_min: 60
+  jpeg_quality_max: 95
+  random_crop_size: 224
+frequency_analysis:
+  use_dct: true
+  use_fft: true
+  use_ela: true
+adversarial:
+  fgsm_epsilon: 0.03
+  pgd_steps: 10
+  pgd_epsilon: 0.03
+wandb:
+  project: deepsentinel
+  enabled: true

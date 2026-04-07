@@ -1,0 +1,2 @@
+Train Epoch 0:   0%|                                  | 0/2625 [00:00<?, ?it/s]C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\utils\data\dataloader.py:666: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)

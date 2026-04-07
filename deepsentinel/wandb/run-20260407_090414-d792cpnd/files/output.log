@@ -1,0 +1,37 @@
+Train Epoch 0:   0%|                                                                   | 0/2625 [00:00<?, ?it/s]C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\utils\data\dataloader.py:666: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Traceback (most recent call last):                                                                              
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 283, in <module>
+    main()
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 279, in main
+    trainer.run()
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 249, in run
+    train_loss = self.train_epoch(epoch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 152, in train_epoch
+    outputs = self.head(self.model(mixed_rgb, None))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\models\simple_rgb.py", line 19, in forward
+    pooled = self.global_pool(feats)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\pooling.py", line 1475, in forward
+    return F.adaptive_avg_pool2d(input, self.output_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\functional.py", line 1378, in adaptive_avg_pool2d
+    _output_size = _list_with_default(output_size, input.size())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\utils.py", line 41, in _list_with_default
+    raise ValueError(f"Input dimension should be at least {len(out_size) + 1}")
+ValueError: Input dimension should be at least 3

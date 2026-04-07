@@ -1,0 +1,37 @@
+2026-04-07 09:09:24,446 INFO    MainThread:21064 [wandb_setup.py:_flush():81] Current SDK version is 0.25.1
+2026-04-07 09:09:24,446 INFO    MainThread:21064 [wandb_setup.py:_flush():81] Configure stats pid to 21064
+2026-04-07 09:09:24,447 INFO    MainThread:21064 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-04-07 09:09:24,447 INFO    MainThread:21064 [wandb_init.py:setup_run_log_directory():717] Logging user logs to C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\wandb\run-20260407_090924-scwtevre\logs\debug.log
+2026-04-07 09:09:24,448 INFO    MainThread:21064 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\wandb\run-20260407_090924-scwtevre\logs\debug-internal.log
+2026-04-07 09:09:24,449 INFO    MainThread:21064 [wandb_init.py:init():844] calling init triggers
+2026-04-07 09:09:24,449 INFO    MainThread:21064 [wandb_init.py:init():849] wandb.init called with sweep_config: {}
+config: {'data': {'raw_dir': 'data/raw', 'processed_dir': 'data/processed', 'splits_dir': 'data/splits', 'image_size': 224, 'batch_size': 32, 'num_workers': 4}, 'model': {'backbone': 'efficientnet_b4', 'pretrained': True, 'num_classes': 2, 'multi_task': True}, 'training': {'epochs': 50, 'lr': 0.0001, 'weight_decay': 1e-05, 'scheduler': 'cosine_annealing', 'warmup_epochs': 5, 'mixup_alpha': 0.4, 'label_smoothing': 0.1, 'patience': 10}, 'loss': {'type': 'focal_loss', 'gamma': 2.0, 'alpha': 0.25}, 'augmentation': {'horizontal_flip': True, 'vertical_flip': False, 'rotation_limit': 15, 'brightness_limit': 0.2, 'contrast_limit': 0.2, 'saturation_limit': 0.2, 'hue_shift_limit': 0.1, 'gaussian_noise_var_limit': 10.0, 'jpeg_quality_min': 60, 'jpeg_quality_max': 95, 'random_crop_size': 224}, 'frequency_analysis': {'use_dct': True, 'use_fft': True, 'use_ela': True}, 'adversarial': {'fgsm_epsilon': 0.03, 'pgd_steps': 10, 'pgd_epsilon': 0.03}, 'wandb': {'project': 'deepsentinel', 'enabled': True}, '_wandb': {}}
+2026-04-07 09:09:24,449 INFO    MainThread:21064 [wandb_init.py:init():892] starting backend
+2026-04-07 09:09:27,164 INFO    MainThread:21064 [wandb_init.py:init():895] sending inform_init request
+2026-04-07 09:09:27,217 INFO    MainThread:21064 [wandb_init.py:init():903] backend started and connected
+2026-04-07 09:09:27,221 INFO    MainThread:21064 [wandb_init.py:init():973] updated telemetry
+2026-04-07 09:09:27,226 INFO    MainThread:21064 [wandb_init.py:init():997] communicating run to backend with 90.0 second timeout
+2026-04-07 09:09:28,315 WARNING MainThread:21064 [wandb_init.py:init():1587] [no run ID] interrupted
+Traceback (most recent call last):
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\wandb\sdk\wandb_init.py", line 1578, in init
+    run = wi.init(run_settings, run_config, run_printer)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\wandb\sdk\wandb_init.py", line 1008, in init
+    result = wait_with_progress(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\wandb\sdk\mailbox\wait_with_progress.py", line 24, in wait_with_progress
+    return wait_all_with_progress(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\wandb\sdk\mailbox\wait_with_progress.py", line 78, in wait_all_with_progress
+    return asyncer.run(progress_loop_with_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\wandb\sdk\lib\asyncio_manager.py", line 137, in run
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 327, in wait
+    waiter.acquire()
+KeyboardInterrupt
+2026-04-07 09:09:28,336 INFO    wandb-AsyncioManager-main:21064 [service_client.py:_forward_responses():134] Reached EOF.
+2026-04-07 09:09:28,337 INFO    wandb-AsyncioManager-main:21064 [mailbox.py:close():155] Closing mailbox, abandoning 0 handles.

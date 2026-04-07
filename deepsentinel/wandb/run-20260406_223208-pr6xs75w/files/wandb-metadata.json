@@ -1,0 +1,28 @@
+{
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "CPython 3.11.9",
+  "startedAt": "2026-04-06T17:02:08.941693Z",
+  "args": [
+    "--config",
+    "configs/config.yaml"
+  ],
+  "program": "C:\\Users\\Aarya\\Aarya\\SEM 6\\DLM Project\\deepsentinel\\src\\train.py",
+  "codePath": "src\\train.py",
+  "codePathLocal": "src\\train.py",
+  "email": "aaryayadav2304@gmail.com",
+  "root": "C:\\Users\\Aarya\\Aarya\\SEM 6\\DLM Project\\deepsentinel",
+  "host": "LAPTOP-4NMB0AFR",
+  "executable": "C:\\Users\\Aarya\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+  "cpu_count": 12,
+  "cpu_count_logical": 16,
+  "disk": {
+    "/": {
+      "total": "273833521152",
+      "used": "200343191552"
+    }
+  },
+  "memory": {
+    "total": "16870006784"
+  },
+  "writerId": "4rowtx1qwdp7nebtlwd0jc446kcdk08v"
+}

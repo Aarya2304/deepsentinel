@@ -1,0 +1,14 @@
+Train Epoch 0:   0%|                                 | 0/84000 [00:00<?, ?it/s]C:\Users\Aarya\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\utils\data\dataloader.py:666: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Traceback (most recent call last):                                             
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 270, in <module>
+    main()
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 266, in main
+    trainer.run()
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 236, in run
+    train_loss = self.train_epoch(epoch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py", line 149, in train_epoch
+    mixed_rgb, targets = mixup_data(rgb_images, labels, self.config["training"]["mixup_alpha"])
+    ^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

@@ -1,0 +1,110 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            i5o7glvmllaxu4of4xmgvrdgl8eydvly:
+                args:
+                    - --config
+                    - configs/config.yaml
+                codePath: src\train.py
+                codePathLocal: src\train.py
+                cpu_count: 12
+                cpu_count_logical: 16
+                disk:
+                    /:
+                        total: "273833521152"
+                        used: "199871995904"
+                email: aaryayadav2304@gmail.com
+                executable: C:\Users\Aarya\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe
+                host: LAPTOP-4NMB0AFR
+                memory:
+                    total: "16870006784"
+                os: Windows-10-10.0.26200-SP0
+                program: C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel\src\train.py
+                python: CPython 3.11.9
+                root: C:\Users\Aarya\Aarya\SEM 6\DLM Project\deepsentinel
+                startedAt: "2026-04-07T03:40:52.383361Z"
+                writerId: i5o7glvmllaxu4of4xmgvrdgl8eydvly
+        m: []
+        python_version: 3.11.9
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 49
+                - 53
+                - 63
+                - 80
+            "2":
+                - 1
+                - 5
+                - 41
+                - 49
+                - 53
+                - 63
+                - 80
+            "3":
+                - 16
+            "4": 3.11.9
+            "5": 0.25.1
+            "8":
+                - 3
+            "12": 0.25.1
+            "13": windows-amd64
+adversarial:
+    value:
+        fgsm_epsilon: 0.03
+        pgd_epsilon: 0.03
+        pgd_steps: 10
+augmentation:
+    value:
+        brightness_limit: 0.2
+        contrast_limit: 0.2
+        gaussian_noise_var_limit: 10
+        horizontal_flip: true
+        hue_shift_limit: 0.1
+        jpeg_quality_max: 95
+        jpeg_quality_min: 60
+        random_crop_size: 224
+        rotation_limit: 15
+        saturation_limit: 0.2
+        vertical_flip: false
+data:
+    value:
+        batch_size: 32
+        image_size: 224
+        num_workers: 4
+        processed_dir: data/processed
+        raw_dir: data/raw
+        splits_dir: data/splits
+frequency_analysis:
+    value:
+        use_dct: true
+        use_ela: true
+        use_fft: true
+loss:
+    value:
+        alpha: 0.25
+        gamma: 2
+        type: focal_loss
+model:
+    value:
+        backbone: efficientnet_b4
+        multi_task: true
+        num_classes: 2
+        pretrained: true
+training:
+    value:
+        epochs: 50
+        label_smoothing: 0.1
+        lr: 0.0001
+        mixup_alpha: 0.4
+        patience: 10
+        scheduler: cosine_annealing
+        warmup_epochs: 5
+        weight_decay: 1e-05
+wandb:
+    value:
+        enabled: true
+        project: deepsentinel
